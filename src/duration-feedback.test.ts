@@ -25,4 +25,10 @@ describe('Issue #2 - feedback for duration over 120 minutes', () => {
   it('D3 0 minutes (start = end) is still INVALID_RANGE, not TOO_LONG', () => {
     expect(checkAvailability(690, 690, NOW, false, BOOKINGS).codes).toEqual(['INVALID_RANGE']);
   });
+    it('D4 180 minutes from 15:00 names 17:00 as the latest end', () => {
+    const r = checkAvailability(900, 1080, NOW, false, BOOKINGS);
+    expect(r.codes).toEqual(['TOO_LONG']);
+    expect(r.reasons[0]).toContain('Duration is 180 minutes');
+    expect(r.reasons[0]).toContain('no later than 17:00');
+  });
 });
