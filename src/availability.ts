@@ -55,8 +55,8 @@ export function checkAvailability(
 
   // AC2 — duration cap (only meaningful if range is valid).
   if (end > start && end - start > MAX_DURATION) {
-    reasons.push(
-      `Duration is ${end - start} minutes, which exceeds the ${MAX_DURATION}-minute maximum. Exactly ${MAX_DURATION} minutes is allowed.`,
+      reasons.push(
+        `Duration is ${end - start} minutes, which exceeds the ${MAX_DURATION}-minute maximum. Choose an end time no later than ${toHHMM(start + MAX_DURATION)} (exactly ${MAX_DURATION} minutes is allowed) or split it into two bookings.`,
     );
     codes.push('TOO_LONG');
   }
