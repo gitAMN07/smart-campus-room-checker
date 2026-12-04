@@ -33,6 +33,17 @@ describe('AC2 - maximum duration 120 minutes', () => {
   it('T06 rejects 121 minutes', () => {
     expect(checkAvailability(t(12), t(14, 1), NOW, false, freshBookings()).available).toBe(false);
   });
+  it('T16: 11:30 + 121 min -> new max-length message, bookings unchanged', () => {
+  const bookings = freshBookings();
+  const before = structuredClone(bookings);
+  const r = checkAvailability(t(11, 30), t(11, 30) + 121, NOW, false, bookings);
+  expect(r.available).toBe(false);
+  expect(r.codes).toContain('INVALID_DURATION');
+  expect(r.reasons).toContain(
+    'Bookings can be at most 120 minutes. You entered 121 minutes - shorten the booking or split it into two.',
+  );
+  expect(bookings).toEqual(before);
+});
 });
 
 describe('AC3 - blocked room', () => {
